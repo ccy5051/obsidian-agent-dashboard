@@ -1,0 +1,1188 @@
+/* ================================================================
+   Agent Dashboard — 匹配 Jason's Dashboard 參考設計
+   ================================================================ */
+
+.agent-dashboard {
+	padding: 16px 20px;
+	font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'PingFang SC', 'Noto Sans SC', system-ui, sans-serif;
+	background: #0d0d10;
+	color: #e0e0e0;
+	overflow-y: auto;
+	height: 100%;
+}
+
+/* ================================================================
+   HEADER
+   ================================================================ */
+.d-header {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	padding-bottom: 8px;
+	margin-bottom: 12px;
+	border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.d-header-left { display: flex; flex-direction: column; gap: 0; }
+.d-eyebrow {
+	font-size: 0.6rem;
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+	color: rgba(255,255,255,0.3);
+	margin-bottom: 2px;
+}
+.d-title { display: flex; align-items: baseline; gap: 0; }
+.d-title-name {
+	margin-right: 0.4em;
+	font-size: 1.4rem;
+	font-weight: 700;
+	color: #f97316;
+	letter-spacing: 0.08em;
+}
+.d-title-rest {
+	font-size: 1.4rem;
+	font-weight: 700;
+	color: #f97316;
+	letter-spacing: 0.08em;
+}
+.d-header-right {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	flex-shrink: 0;
+}
+.d-live-btn {
+	background: #f97316;
+	color: #fff;
+	border: none;
+	padding: 4px 14px;
+	border-radius: 4px;
+	font-size: 0.7rem;
+	font-weight: 600;
+	letter-spacing: 0.05em;
+	cursor: default;
+	opacity: 0.9;
+}
+.d-sync {
+	font-size: 0.65rem;
+	color: rgba(255,255,255,0.3);
+	white-space: nowrap;
+}
+.d-refresh-btn {
+	background: rgba(255,255,255,0.06);
+	color: rgba(255,255,255,0.5);
+	border: 1px solid rgba(255,255,255,0.08);
+	padding: 4px 12px;
+	border-radius: 4px;
+	font-size: 0.65rem;
+	cursor: pointer;
+	transition: all 0.15s;
+}
+.d-refresh-btn:hover {
+	background: rgba(255,255,255,0.1);
+	color: rgba(255,255,255,0.8);
+}
+
+/* ================================================================
+   TABS
+   ================================================================ */
+.d-tab-bar {
+	display: flex;
+	gap: 6px;
+	margin-bottom: 16px;
+}
+.d-tab {
+	background: rgba(255,255,255,0.04);
+	color: rgba(255,255,255,0.35);
+	border: none;
+	padding: 5px 16px;
+	border-radius: 4px;
+	font-size: 0.7rem;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	cursor: pointer;
+	transition: all 0.15s;
+}
+.d-tab:hover {
+	color: rgba(255,255,255,0.6);
+	background: rgba(255,255,255,0.08);
+}
+.d-tab.active {
+	background: rgba(249,115,22,0.15);
+	color: #f97316;
+}
+
+/* ================================================================
+   TAB CONTENT
+   ================================================================ */
+.d-tab-content {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+/* ================================================================
+   CARDS
+   ================================================================ */
+.d-card {
+	background: rgba(255,255,255,0.03);
+	border: 1px solid rgba(255,255,255,0.06);
+	border-radius: 8px;
+	padding: 16px;
+}
+.d-card-burn {
+	padding-bottom: 12px;
+}
+.d-card-label {
+	font-size: 0.62rem;
+	font-weight: 600;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: rgba(255,255,255,0.3);
+	margin-bottom: 8px;
+}
+.d-card-sub-label {
+	font-size: 0.6rem;
+	color: rgba(255,255,255,0.25);
+	margin-bottom: 6px;
+}
+
+/* ================================================================
+   TOKEN BURN
+   ================================================================ */
+.d-burn-value {
+	font-size: 2.8rem;
+	font-weight: 700;
+	color: #f97316;
+	line-height: 1;
+	margin-bottom: 12px;
+}
+.d-progress-row {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-bottom: 6px;
+	font-size: 0.68rem;
+}
+.d-progress-label {
+	color: rgba(255,255,255,0.4);
+	width: 85px;
+	flex-shrink: 0;
+	text-align: right;
+}
+.d-progress-bar {
+	flex: 1;
+	height: 8px;
+	background: rgba(255,255,255,0.04);
+	border-radius: 4px;
+	overflow: hidden;
+	position: relative;
+}
+.d-progress-fill {
+	height: 100%;
+	border-radius: 4px;
+	background: linear-gradient(90deg, rgba(249,115,22,0.6), #f97316);
+	transition: width 0.3s;
+}
+.d-progress-value {
+	color: rgba(255,255,255,0.35);
+	width: 70px;
+	flex-shrink: 0;
+	text-align: right;
+	font-family: 'SF Mono', 'JetBrains Mono', monospace;
+	font-size: 0.65rem;
+}
+
+/* ================================================================
+   METRIC CARDS (3 across)
+   ================================================================ */
+.d-metrics-row {
+	display: grid;
+	grid-template-columns: 1fr 1fr 1fr;
+	gap: 10px;
+}
+.d-metric-card {
+	background: rgba(255,255,255,0.03);
+	border: 1px solid rgba(255,255,255,0.06);
+	border-radius: 8px;
+	padding: 14px;
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+}
+.d-metric-body { flex: 1; }
+.d-metric-label {
+	font-size: 0.6rem;
+	font-weight: 600;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: rgba(255,255,255,0.3);
+	margin-bottom: 6px;
+}
+.d-metric-value {
+	font-size: 2rem;
+	font-weight: 700;
+	color: #f0f0f0;
+	line-height: 1;
+	margin-bottom: 4px;
+}
+.d-metric-sub {
+	font-size: 0.6rem;
+	color: rgba(255,255,255,0.3);
+}
+.d-metric-icon {
+	font-size: 1.5rem;
+	flex-shrink: 0;
+	opacity: 0.6;
+	filter: drop-shadow(0 0 6px var(--icon-color, #f97316));
+}
+
+/* ================================================================
+   HEATMAP — GitHub-style year view (Sun-Sat, Jan-Dec)
+   ================================================================ */
+.d-heatmap-months {
+	display: flex;
+	gap: 2px;
+	margin-left: 28px;
+	margin-bottom: 2px;
+	height: 12px;
+	align-items: center;
+}
+.d-heatmap-month-spacer {
+	width: 0;
+	flex-shrink: 0;
+}
+.d-heatmap-month-label {
+	font-size: 0.5rem;
+	color: rgba(255,255,255,0.35);
+	width: 10px;
+	flex-shrink: 0;
+	text-align: left;
+	overflow: visible;
+	white-space: nowrap;
+}
+.d-heatmap-month-label.dim {
+	color: transparent;
+}
+.d-heatmap-wrap {
+	display: flex;
+	gap: 4px;
+	margin-top: 0;
+	margin-bottom: 4px;
+}
+.d-heatmap-side {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	padding-top: 0;
+}
+.d-heatmap-day-label {
+	font-size: 0.5rem;
+	color: rgba(255,255,255,0.2);
+	height: 10px;
+	line-height: 10px;
+	text-align: right;
+	padding-right: 4px;
+	width: 24px;
+}
+.d-heatmap-grid {
+	display: flex;
+	gap: 2px;
+	overflow-x: auto;
+}
+.d-heatmap-col {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+.d-heatmap-cell {
+	width: 10px;
+	height: 10px;
+	border-radius: 2px;
+	background: rgba(249,115,22,0.04);
+	flex-shrink: 0;
+}
+.d-heatmap-cell.hl1 { background: rgba(249,115,22,0.12); }
+.d-heatmap-cell.hl2 { background: rgba(249,115,22,0.30); }
+.d-heatmap-cell.hl3 { background: rgba(249,115,22,0.55); }
+.d-heatmap-cell.hl4 { background: rgba(249,115,22,0.80); }
+.d-heatmap-legend {
+	display: flex;
+	align-items: center;
+	gap: 3px;
+	justify-content: flex-end;
+	font-size: 0.5rem;
+	color: rgba(255,255,255,0.2);
+}
+/* ================================================================
+   BOTTOM ROW
+   ================================================================ */
+.d-bottom-row {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 10px;
+}
+.d-half-card { min-height: 100px; }
+
+/* ================================================================
+   LIST ITEMS (Recent Notes + Agent Runs)
+   ================================================================ */
+.d-list-item {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 5px 0;
+	border-bottom: 1px solid rgba(255,255,255,0.03);
+}
+.d-list-item:last-child { border-bottom: none; }
+.d-list-icon { font-size: 0.75rem; flex-shrink: 0; }
+.d-list-title {
+	font-size: 0.72rem;
+	color: rgba(255,255,255,0.8);
+	line-height: 1.2;
+}
+.d-list-meta {
+	font-size: 0.55rem;
+	color: rgba(255,255,255,0.3);
+	margin-top: 1px;
+}
+
+/* ================================================================
+   TIMELINE (Today tab)
+   ================================================================ */
+.d-timeline {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+	margin-top: 6px;
+}
+.d-timeline-dot {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: rgba(255,255,255,0.08);
+	flex-shrink: 0;
+}
+.d-timeline-dot.past { background: rgba(249,115,22,0.3); }
+.d-timeline-dot.active {
+	background: #f97316;
+	box-shadow: 0 0 6px rgba(249,115,22,0.5);
+}
+.d-timeline-label {
+	font-size: 0.55rem;
+	color: rgba(255,255,255,0.3);
+	margin-right: 4px;
+}
+
+/* ================================================================
+   TAG CLOUD (Vault tab)
+   ================================================================ */
+.d-tag-cloud {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+}
+.d-tag-chip {
+	background: rgba(249,115,22,0.1);
+	color: rgba(249,115,22,0.7);
+	border: 1px solid rgba(249,115,22,0.12);
+	padding: 1px 6px;
+	border-radius: 3px;
+	font-size: 0.65rem;
+	cursor: default;
+}
+
+/* ================================================================
+   PULSE LOGS
+   ================================================================ */
+.d-pulse-status {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	background: rgba(249,115,22,0.08);
+	color: #f97316;
+	border: 1px solid rgba(249,115,22,0.15);
+	padding: 6px 12px;
+	border-radius: 4px;
+	font-size: 0.72rem;
+	font-weight: 500;
+	margin-bottom: 10px;
+}
+.d-pulse-dot {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: #f97316;
+	animation: pulse 1.5s ease-in-out infinite;
+}
+@keyframes pulse {
+	0%, 100% { opacity: 1; }
+	50% { opacity: 0.3; }
+}
+.d-pulse-logs {
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+}
+.d-log-line {
+	display: flex;
+	align-items: flex-start;
+	gap: 6px;
+	padding: 3px 4px;
+	border-radius: 3px;
+	font-size: 0.7rem;
+}
+.d-log-line:hover { background: rgba(255,255,255,0.03); }
+.d-log-level {
+	font-size: 0.65rem;
+	flex-shrink: 0;
+	width: 14px;
+}
+.d-log-label {
+	font-weight: 600;
+	color: rgba(255,255,255,0.6);
+	margin-right: 4px;
+}
+.d-log-msg {
+	color: rgba(255,255,255,0.35);
+}
+
+/* ================================================================
+   FEED ITEMS
+   ================================================================ */
+.d-feed-item {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	padding: 5px 0;
+	border-bottom: 1px solid rgba(255,255,255,0.03);
+}
+.d-feed-item:last-child { border-bottom: none; }
+.d-feed-tag {
+	font-size: 0.5rem;
+	font-weight: 700;
+	padding: 1px 4px;
+	border-radius: 3px;
+	flex-shrink: 0;
+	margin-top: 1px;
+}
+.d-feed-tag-gh { background: rgba(108,140,255,0.15); color: #6c8cff; }
+.d-feed-tag-hn { background: rgba(240,201,75,0.15); color: #f0c94b; }
+.d-feed-tag-rss { background: rgba(249,115,22,0.15); color: #f97316; }
+.d-feed-body { flex: 1; min-width: 0; }
+.d-feed-title {
+	font-size: 0.7rem;
+	color: rgba(255,255,255,0.75);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.d-feed-source {
+	font-size: 0.55rem;
+	color: rgba(255,255,255,0.25);
+	margin-top: 1px;
+}
+.d-feed-time {
+	font-size: 0.55rem;
+	color: rgba(255,255,255,0.25);
+	flex-shrink: 0;
+}
+
+/* ================================================================
+   QUICK ACTIONS
+   ================================================================ */
+.d-actions {
+	display: flex;
+	gap: 6px;
+	flex-wrap: wrap;
+	margin-top: 10px;
+}
+.d-action-btn {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	padding: 5px 10px;
+	border-radius: 4px;
+	border: 1px solid rgba(255,255,255,0.08);
+	background: rgba(255,255,255,0.03);
+	color: rgba(255,255,255,0.4);
+	font-size: 0.65rem;
+	cursor: pointer;
+	transition: all 0.15s;
+}
+.d-action-btn:hover {
+	border-color: rgba(249,115,22,0.3);
+	color: rgba(249,115,22,0.7);
+	background: rgba(249,115,22,0.06);
+}
+.d-action-btn.primary {
+	border-color: rgba(249,115,22,0.25);
+	color: #f97316;
+	background: rgba(249,115,22,0.08);
+}
+.d-action-btn.primary:hover {
+	background: rgba(249,115,22,0.15);
+}
+
+/* ================================================================
+   LOADING
+   ================================================================ */
+.dashboard-loading {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: 200px;
+	font-size: 0.8rem;
+	color: rgba(255,255,255,0.3);
+}
+
+/* ================================================================
+   RESPONSIVE
+   ================================================================ */
+@media (max-width: 800px) {
+	.d-metrics-row { grid-template-columns: 1fr; }
+	.d-bottom-row { grid-template-columns: 1fr; }
+	.d-header { flex-direction: column; align-items: flex-start; gap: 10px; }
+}
+
+/* ================================================================
+   VAULT TAB — Vault Health Metrics + Lists
+   ================================================================ */
+.d-vault-metric-card {
+	background: rgba(255,255,255,0.03);
+	border: 1px solid rgba(255,255,255,0.06);
+	border-radius: 8px;
+	padding: 14px;
+}
+.d-vault-metric-body {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-top: 4px;
+	gap: 12px;
+}
+.d-vault-metric-value {
+	font-size: 2rem;
+	font-weight: 700;
+	color: #f0f0f0;
+	line-height: 1;
+	margin-bottom: 2px;
+}
+.d-vault-metric-sub {
+	font-size: 0.6rem;
+	color: rgba(255,255,255,0.3);
+	line-height: 1.4;
+}
+
+/* Circular chart (donut) */
+.d-circle-chart {
+	width: 52px;
+	height: 52px;
+	border-radius: 50%;
+	position: relative;
+	flex-shrink: 0;
+	background: conic-gradient(
+		var(--color, #44d7b6) 0deg calc(var(--pct, 50) * 3.6deg),
+		rgba(255,255,255,0.05) calc(var(--pct, 50) * 3.6deg) 360deg
+	);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.d-circle-fill {
+	width: 38px;
+	height: 38px;
+	border-radius: 50%;
+	background: #0d0d10;
+	position: absolute;
+}
+.d-circle-label {
+	position: relative;
+	z-index: 1;
+	font-size: 0.7rem;
+	color: rgba(255,255,255,0.6);
+	font-weight: 600;
+	text-transform: uppercase;
+}
+
+/* Two-column layout */
+.d-two-col {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 10px;
+	margin-top: 4px;
+}
+.d-col {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+/* Vault section (card-like container inside column) */
+.d-vault-section {
+	background: rgba(255,255,255,0.03);
+	border: 1px solid rgba(255,255,255,0.06);
+	border-radius: 8px;
+	padding: 12px;
+	position: relative;
+}
+.d-vault-count {
+	position: absolute;
+	top: 12px;
+	right: 12px;
+	font-size: 0.55rem;
+	color: rgba(255,255,255,0.3);
+	font-family: 'SF Mono', 'JetBrains Mono', monospace;
+}
+.d-vault-empty {
+	font-size: 0.7rem;
+	color: rgba(255,255,255,0.2);
+	padding: 8px 0;
+}
+
+/* Vault list items */
+.d-vault-list-item {
+	padding: 5px 0;
+	border-bottom: 1px solid rgba(255,255,255,0.03);
+}
+.d-vault-list-item:last-child { border-bottom: none; }
+.d-vault-list-item + .d-vault-section { margin-top: 8px; }
+.d-vault-item-name {
+	font-size: 0.7rem;
+	color: rgba(255,255,255,0.75);
+	line-height: 1.3;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.d-vault-item-path {
+	font-size: 0.55rem;
+	color: rgba(255,255,255,0.25);
+	margin-top: 1px;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.d-vault-item-meta {
+	font-size: 0.55rem;
+	color: rgba(255,255,255,0.2);
+	margin-top: 1px;
+	font-family: 'SF Mono', 'JetBrains Mono', monospace;
+}
+
+/* ================================================================
+   RESPONSIVE — extended for vault tab
+   ================================================================ */
+@media (max-width: 800px) {
+	.d-two-col { grid-template-columns: 1fr; }
+}
+
+/* ================================================================
+   TODAY TAB — Idea Capture + Tasks + Project Tracking
+   ================================================================ */
+.d-today-top {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 10px;
+	margin-bottom: 10px;
+}
+.d-today-card {
+	background: rgba(255,255,255,0.03);
+	border: 1px solid rgba(255,255,255,0.06);
+	border-radius: 8px;
+	padding: 14px;
+}
+.d-idea-input {
+	width: 100%;
+	background: rgba(255,255,255,0.04);
+	border: 1px solid rgba(255,255,255,0.08);
+	border-radius: 4px;
+	padding: 7px 10px;
+	font-size: 0.8rem;
+	color: rgba(255,255,255,0.8);
+	outline: none;
+	margin-bottom: 6px;
+}
+.d-idea-input::placeholder { color: rgba(255,255,255,0.2); }
+.d-idea-input:focus { border-color: rgba(249,115,22,0.4); }
+
+.d-idea-textarea {
+	width: 100%;
+	height: 90px;
+	background: rgba(255,255,255,0.04);
+	border: 1px solid rgba(255,255,255,0.08);
+	border-radius: 4px;
+	padding: 7px 10px;
+	font-size: 0.75rem;
+	color: rgba(255,255,255,0.7);
+	resize: vertical;
+	outline: none;
+	margin-bottom: 8px;
+	font-family: 'SF Mono', 'JetBrains Mono', monospace;
+}
+.d-idea-textarea::placeholder { color: rgba(255,255,255,0.15); }
+.d-idea-textarea:focus { border-color: rgba(249,115,22,0.4); }
+
+.d-capture-btn {
+	background: rgba(255,255,255,0.06);
+	color: rgba(255,255,255,0.6);
+	border: 1px solid rgba(255,255,255,0.08);
+	padding: 5px 16px;
+	border-radius: 4px;
+	font-size: 0.7rem;
+	cursor: pointer;
+	transition: all 0.15s;
+}
+.d-capture-btn:hover {
+	background: rgba(249,115,22,0.15);
+	border-color: rgba(249,115,22,0.3);
+	color: #f97316;
+}
+
+/* Task progress */
+.d-task-progress-row {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 10px;
+}
+.d-task-progress-bar {
+	flex: 1;
+	height: 6px;
+	background: rgba(255,255,255,0.04);
+	border-radius: 3px;
+	overflow: hidden;
+}
+.d-task-progress-fill {
+	height: 100%;
+	border-radius: 3px;
+	background: linear-gradient(90deg, #f0c94b, #f97316);
+	transition: width 0.3s;
+}
+.d-task-progress-text {
+	font-size: 0.7rem;
+	font-family: 'SF Mono', 'JetBrains Mono', monospace;
+	color: rgba(255,255,255,0.4);
+}
+.d-task-refresh-mini {
+	background: none;
+	border: 1px solid rgba(255,255,255,0.06);
+	color: rgba(255,255,255,0.25);
+	width: 22px;
+	height: 22px;
+	border-radius: 3px;
+	font-size: 0.65rem;
+	cursor: pointer;
+}
+.d-task-refresh-mini:hover {
+	color: rgba(255,255,255,0.5);
+	border-color: rgba(255,255,255,0.12);
+}
+
+/* Activity rows (today stats) */
+.d-activity-row {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 6px 6px;
+	border-radius: 3px;
+	font-size: 0.75rem;
+	border-bottom: 1px solid rgba(255,255,255,0.03);
+}
+.d-activity-row:last-child { border-bottom: none; }
+.d-activity-emoji {
+	font-size: 0.8rem;
+	width: 20px;
+	text-align: center;
+}
+.d-activity-label {
+	flex: 1;
+	color: rgba(255,255,255,0.55);
+	font-size: 0.7rem;
+}
+.d-activity-value {
+	font-family: 'SF Mono', 'JetBrains Mono', monospace;
+	font-size: 0.9rem;
+	color: #f0c94b;
+	font-weight: 600;
+}
+
+/* ================================================================
+   PROJECT TRACKING TABLE
+   ================================================================ */
+.d-project-count {
+	position: absolute;
+	right: 16px;
+	margin-top: -20px;
+	font-size: 0.55rem;
+	color: rgba(255,255,255,0.25);
+	font-family: 'SF Mono', 'JetBrains Mono', monospace;
+}
+.d-project-table {
+	display: flex;
+	flex-direction: column;
+	margin-top: 4px;
+}
+.d-project-row {
+	display: grid;
+	grid-template-columns: 80px minmax(140px, 1.5fr) 80px 130px minmax(120px, 1fr) minmax(100px, auto);
+	gap: 8px;
+	align-items: center;
+	padding: 6px 4px;
+	border-bottom: 1px solid rgba(255,255,255,0.03);
+	font-size: 0.68rem;
+}
+.d-project-row:last-child { border-bottom: none; }
+.d-project-header {
+	border-bottom: 1px solid rgba(255,255,255,0.06);
+	padding-bottom: 6px;
+	margin-bottom: 2px;
+}
+.d-project-header-cell {
+	font-size: 0.58rem;
+	font-weight: 600;
+	letter-spacing: 0.05em;
+	color: rgba(255,255,255,0.25);
+	text-transform: uppercase;
+}
+.d-project-cell {
+	color: rgba(255,255,255,0.6);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.d-project-status {
+	font-size: 0.6rem;
+	font-weight: 600;
+	color: #f0c94b;
+}
+.d-project-name {
+	color: rgba(255,255,255,0.75);
+}
+.d-project-due {
+	font-family: 'SF Mono', 'JetBrains Mono', monospace;
+	font-size: 0.6rem;
+	color: rgba(255,255,255,0.4);
+}
+.d-project-link {
+	font-family: 'SF Mono', 'JetBrains Mono', monospace;
+	font-size: 0.58rem;
+	color: rgba(255,255,255,0.25);
+}
+.d-project-progress-bar {
+	width: 100%;
+	height: 5px;
+	background: rgba(255,255,255,0.04);
+	border-radius: 3px;
+	overflow: hidden;
+}
+.d-project-progress-fill {
+	height: 100%;
+	border-radius: 3px;
+	background: linear-gradient(90deg, #f0c94b, #f97316);
+}
+.d-project-tags {
+	display: flex;
+	gap: 3px;
+	flex-wrap: wrap;
+}
+.d-project-tag {
+	font-size: 0.55rem;
+	padding: 1px 6px;
+	border-radius: 10px;
+	background: rgba(168,85,247,0.12);
+	color: #a78bfa;
+}
+
+/* ================================================================
+   RESPONSIVE — extended for today tab
+   ================================================================ */
+@media (max-width: 800px) {
+	.d-today-top { grid-template-columns: 1fr; }
+	.d-project-row { grid-template-columns: 70px 1fr 60px; gap: 4px; }
+	.d-project-row .d-project-cell:nth-child(n+4) { display: none; }
+}
+
+/* ================================================================
+   PULSE TAB — Action Buttons + Research Funnel + Source Mix + Trends
+   ================================================================ */
+.d-pulse-actions {
+	display: flex;
+	gap: 6px;
+	margin-bottom: 10px;
+	flex-wrap: wrap;
+}
+.d-pulse-action-btn {
+	background: rgba(255,255,255,0.04);
+	color: rgba(255,255,255,0.5);
+	border: 1px solid rgba(255,255,255,0.06);
+	padding: 6px 14px;
+	border-radius: 4px;
+	font-size: 0.68rem;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	cursor: pointer;
+	transition: all 0.15s;
+}
+.d-pulse-action-btn:hover {
+	background: rgba(249,115,22,0.1);
+	color: #f97316;
+	border-color: rgba(249,115,22,0.2);
+}
+
+/* 3-column row */
+.d-pulse-row-3 {
+	display: grid;
+	grid-template-columns: 1fr 1fr 1fr;
+	gap: 10px;
+	margin-bottom: 10px;
+}
+.d-pulse-card { min-height: 100px; }
+
+/* Research Funnel */
+.d-pulse-funnel-count {
+	position: absolute;
+	right: 16px;
+	margin-top: -24px;
+	font-size: 0.6rem;
+	color: rgba(249,115,22,0.6);
+	font-family: 'SF Mono', 'JetBrains Mono', monospace;
+}
+.d-funnel-row {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 4px 0;
+	font-size: 0.65rem;
+}
+.d-funnel-label {
+	color: rgba(255,255,255,0.6);
+	width: 60px;
+	flex-shrink: 0;
+	font-weight: 600;
+}
+.d-funnel-sub {
+	color: rgba(255,255,255,0.2);
+	width: 65px;
+	flex-shrink: 0;
+	font-size: 0.58rem;
+}
+.d-funnel-bar {
+	flex: 1;
+	height: 7px;
+	background: rgba(255,255,255,0.04);
+	border-radius: 4px;
+	overflow: hidden;
+}
+.d-funnel-fill {
+	height: 100%;
+	border-radius: 4px;
+	background: linear-gradient(90deg, rgba(249,115,22,0.4), #f97316);
+	transition: width 0.3s;
+}
+.d-funnel-value {
+	color: rgba(255,255,255,0.7);
+	width: 30px;
+	text-align: right;
+	font-family: 'SF Mono', 'JetBrains Mono', monospace;
+	font-size: 0.7rem;
+	font-weight: 600;
+}
+
+/* Source Mix Stacked Bar */
+.d-source-stack-bar {
+	display: flex;
+	height: 18px;
+	border-radius: 4px;
+	overflow: hidden;
+	margin: 8px 0;
+}
+.d-source-segment {
+	height: 100%;
+	min-width: 2px;
+}
+.d-source-legend {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 10px;
+	margin-top: 6px;
+}
+.d-source-legend-item {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	font-size: 0.6rem;
+	color: rgba(255,255,255,0.4);
+}
+.d-source-dot {
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	flex-shrink: 0;
+}
+
+/* Agent Trend Matrix (2x3 grid) */
+.d-trend-grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 6px;
+	margin-top: 4px;
+}
+.d-trend-cell {
+	background: rgba(255,255,255,0.02);
+	border: 1px solid rgba(255,255,255,0.04);
+	border-radius: 5px;
+	padding: 8px;
+}
+.d-trend-name {
+	font-size: 0.65rem;
+	font-weight: 600;
+	color: rgba(255,255,255,0.7);
+	margin-bottom: 2px;
+}
+.d-trend-status {
+	font-size: 0.55rem;
+	color: rgba(249,115,22,0.5);
+	margin-bottom: 6px;
+}
+.d-trend-bar {
+	height: 4px;
+	background: rgba(255,255,255,0.04);
+	border-radius: 2px;
+	overflow: hidden;
+}
+.d-trend-fill {
+	height: 100%;
+	border-radius: 2px;
+	background: linear-gradient(90deg, rgba(249,115,22,0.3), #f97316);
+}
+
+/* ================================================================
+   SECOND ROW — YouTube Radar + Hacker News
+   ================================================================ */
+.d-pulse-row-2 {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 10px;
+}
+
+/* YouTube Radar */
+.d-yt-list {
+	display: flex;
+	flex-direction: column;
+	margin-top: 4px;
+}
+.d-yt-item {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 4px 0;
+	border-bottom: 1px solid rgba(255,255,255,0.03);
+	font-size: 0.65rem;
+	flex-wrap: wrap;
+}
+.d-yt-item:last-child { border-bottom: none; }
+.d-yt-title {
+	flex: 1;
+	color: rgba(255,255,255,0.65);
+	min-width: 120px;
+}
+.d-yt-cat {
+	font-size: 0.5rem;
+	padding: 1px 5px;
+	border-radius: 3px;
+	background: rgba(249,115,22,0.08);
+	color: rgba(249,115,22,0.5);
+}
+.d-yt-views {
+	font-family: 'SF Mono', 'JetBrains Mono', monospace;
+	font-size: 0.55rem;
+	color: rgba(255,255,255,0.25);
+}
+.d-yt-action-btn {
+	position: absolute;
+	bottom: 12px;
+	right: 12px;
+	background: rgba(249,115,22,0.85);
+	color: #fff;
+	border: none;
+	padding: 6px 16px;
+	border-radius: 4px;
+	font-size: 0.7rem;
+	font-weight: 600;
+	cursor: pointer;
+	transition: background 0.15s;
+	z-index: 2;
+}
+.d-yt-action-btn:hover {
+	background: #f97316;
+}
+
+/* Hacker News Items */
+.d-hn-list {
+	display: flex;
+	flex-direction: column;
+	margin-top: 4px;
+}
+.d-hn-item {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 5px 0;
+	border-bottom: 1px solid rgba(255,255,255,0.03);
+	gap: 8px;
+}
+.d-hn-item:last-child { border-bottom: none; }
+.d-hn-title {
+	font-size: 0.68rem;
+	color: rgba(255,255,255,0.65);
+	flex: 1;
+}
+.d-hn-title:hover { color: #f97316; }
+.d-hn-score {
+	font-family: 'SF Mono', 'JetBrains Mono', monospace;
+	font-size: 0.6rem;
+	color: rgba(255,255,255,0.3);
+	flex-shrink: 0;
+}
+
+/* ================================================================
+   RESPONSIVE — extended for pulse tab
+   ================================================================ */
+@media (max-width: 900px) {
+	.d-pulse-row-3 { grid-template-columns: 1fr; }
+	.d-pulse-row-2 { grid-template-columns: 1fr; }
+}
+@media (max-width: 800px) {
+	.d-trend-grid { grid-template-columns: 1fr; }
+}
+
+/* ================================================================
+   TODAY TAB — Real vault stats rows
+   ================================================================ */
+.d-today-stat-row {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 5px 0;
+	border-bottom: 1px solid rgba(255,255,255,0.03);
+	font-size: 0.72rem;
+}
+.d-today-stat-row:last-child { border-bottom: none; }
+.d-today-stat-label {
+	color: rgba(255,255,255,0.4);
+	width: 80px;
+	flex-shrink: 0;
+}
+.d-today-stat-value {
+	font-family: 'SF Mono', 'JetBrains Mono', monospace;
+	font-size: 0.9rem;
+	font-weight: 600;
+	color: rgba(255,255,255,0.8);
+	width: 30px;
+	text-align: right;
+}
+.d-today-stat-sub {
+	color: rgba(255,255,255,0.2);
+	font-size: 0.6rem;
+}

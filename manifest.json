@@ -1,0 +1,11 @@
+{
+  "id": "agent-dashboard",
+  "name": "Johnny's Agent Dashboard",
+  "version": "0.1.0",
+  "minAppVersion": "1.8.0",
+  "description": "Johnny \u7684 AI \u667a\u80fd\u9ad4\u64cd\u4f5c\u4e2d\u5fc3 \u2014 \u4e00\u9375\u8abf\u7528 Agent\u3001\u76e3\u63a7 Vault\u3001\u6574\u5408\u5916\u90e8\u8cc7\u8a0a\u6d41",
+  "author": "Johnny",
+  "authorUrl": "https://obsidian.md",
+  "fundingUrl": "https://obsidian.md/pricing",
+  "isDesktopOnly": false
+}

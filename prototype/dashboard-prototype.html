@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Johnny's Agent Dashboard · Prototype</title>
+<style>
+  /* ===== Reset & Base ===== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg-primary: #0d0d10;
+    --bg-card: #141418;
+    --bg-card-hover: #1a1a20;
+    --border: #222230;
+    --border-accent: #3a3a50;
+    --text-primary: #e4e4ed;
+    --text-secondary: #8888a0;
+    --text-muted: #555568;
+    --accent: #6c8cff;
+    --accent-dim: rgba(108,140,255,0.12);
+    --accent-glow: rgba(108,140,255,0.06);
+    --green: #44d7b6;
+    --green-dim: rgba(68,215,182,0.10);
+    --yellow: #f0c94b;
+    --red: #ff6b6b;
+    --orange: #ff9f43;
+    --font-display: 'SF Mono', 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+    --font-body: -apple-system, 'Inter', 'PingFang SC', 'Noto Sans SC', system-ui, sans-serif;
+    --radius: 8px;
+    --radius-sm: 4px;
+  }
+  html { font-size: 14px; }
+  body {
+    font-family: var(--font-body);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  /* ===== Layout ===== */
+  .app { max-width: 1280px; margin: 0 auto; padding: 20px 24px 40px; width: 100%; }
+
+  /* ===== Header ===== */
+  .header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 0; border-bottom: 1px solid var(--border); margin-bottom: 24px;
+  }
+  .header-left { display: flex; flex-direction: column; gap: 2px; }
+  .header-eyebrow {
+    font-family: var(--font-display); font-size: 0.7rem;
+    letter-spacing: 0.35em; text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .header-title {
+    font-family: var(--font-display); font-size: 1.25rem; font-weight: 600;
+    letter-spacing: -0.01em; color: var(--text-primary);
+  }
+  .header-right { display: flex; align-items: center; gap: 16px; }
+  .live-badge {
+    display: flex; align-items: center; gap: 6px;
+    font-family: var(--font-display); font-size: 0.7rem;
+    padding: 4px 10px; border-radius: 999px;
+    background: var(--green-dim); color: var(--green); border: 1px solid rgba(68,215,182,0.2);
+  }
+  .live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.35} }
+  .sync-time { font-family: var(--font-display); font-size: 0.7rem; color: var(--text-muted); }
+  .btn-icon {
+    background: none; border: 1px solid var(--border); color: var(--text-secondary);
+    width: 30px; height: 30px; border-radius: var(--radius-sm); cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; transition: all 0.15s;
+  }
+  .btn-icon:hover { background: var(--bg-card-hover); border-color: var(--border-accent); color: var(--text-primary); }
+
+  /* ===== Grid Sections ===== */
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+  .grid-3 { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; margin-bottom: 20px; }
+
+  /* ===== Cards ===== */
+  .card {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 16px;
+  }
+  .card-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 12px; font-family: var(--font-display);
+  }
+  .card-label {
+    font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.12em;
+    color: var(--text-muted);
+  }
+  .card-value {
+    font-size: 1.5rem; font-weight: 600; font-family: var(--font-display);
+    color: var(--text-primary); line-height: 1.1;
+  }
+  .card-sub { font-size: 0.7rem; color: var(--text-secondary); margin-top: 2px; }
+  .stat-row { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 8px; }
+  .stat-item { display: flex; align-items: center; gap: 4px; font-family: var(--font-display); font-size: 0.75rem; }
+  .stat-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--accent); display: inline-block; }
+
+  /* ===== Tasks ===== */
+  .task-list { display: flex; flex-direction: column; gap: 6px; }
+  .task-item {
+    display: flex; align-items: center; gap: 8px;
+    padding: 6px 8px; border-radius: var(--radius-sm);
+    font-size: 0.8rem; transition: background 0.1s;
+  }
+  .task-item:hover { background: var(--bg-card-hover); }
+  .task-check {
+    width: 14px; height: 14px; border-radius: 3px; border: 1.5px solid var(--border-accent);
+    flex-shrink: 0; cursor: pointer;
+  }
+  .task-check.done { background: var(--green); border-color: var(--green); }
+  .task-text { flex: 1; }
+  .task-text.done { text-decoration: line-through; color: var(--text-muted); }
+  .task-tag {
+    font-family: var(--font-display); font-size: 0.6rem;
+    padding: 1px 6px; border-radius: 3px; background: var(--accent-dim); color: var(--accent);
+  }
+
+  /* ===== Heatmap ===== */
+  .heatmap { display: flex; gap: 3px; margin-top: 8px; }
+  .heatmap-col { display: flex; flex-direction: column; gap: 3px; }
+  .heatmap-cell {
+    width: 10px; height: 10px; border-radius: 2px;
+    background: rgba(108,140,255,0.06);
+  }
+  .heatmap-cell.l1 { background: rgba(108,140,255,0.12); }
+  .heatmap-cell.l2 { background: rgba(108,140,255,0.25); }
+  .heatmap-cell.l3 { background: rgba(108,140,255,0.45); }
+  .heatmap-cell.l4 { background: rgba(108,140,255,0.65); }
+  .heatmap-cell.today { border: 1px solid var(--accent); }
+  .heatmap-labels {
+    display: flex; font-family: var(--font-display); font-size: 0.55rem;
+    color: var(--text-muted); justify-content: space-between; margin-bottom: 4px;
+  }
+
+  /* ===== Agent Logs ===== */
+  .agent-log { font-family: var(--font-display); font-size: 0.7rem; line-height: 1.6; }
+  .log-line { display: flex; gap: 8px; padding: 2px 4px; border-radius: 2px; }
+  .log-line:hover { background: var(--bg-card-hover); }
+  .log-time { color: var(--text-muted); flex-shrink: 0; }
+  .log-level { width: 36px; flex-shrink: 0; }
+  .log-level.info { color: var(--accent); }
+  .log-level.ok { color: var(--green); }
+  .log-level.warn { color: var(--yellow); }
+  .log-level.err { color: var(--red); }
+  .log-msg { color: var(--text-secondary); }
+
+  /* ===== Feeds ===== */
+  .feed-item {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.03);
+    gap: 12px;
+  }
+  .feed-item:last-child { border-bottom: none; }
+  .feed-title { font-size: 0.78rem; color: var(--text-primary); flex: 1; cursor: default; }
+  .feed-title:hover { color: var(--accent); }
+  .feed-meta { font-family: var(--font-display); font-size: 0.6rem; color: var(--text-muted); flex-shrink: 0; text-align: right; }
+  .feed-source { font-family: var(--font-display); font-size: 0.6rem; color: var(--accent); letter-spacing: 0.05em; }
+
+  /* ===== Quick Actions ===== */
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .action-btn {
+    display: flex; align-items: center; gap: 6px;
+    padding: 8px 14px; border-radius: var(--radius-sm);
+    border: 1px solid var(--border); background: var(--bg-card);
+    color: var(--text-secondary); font-family: var(--font-display); font-size: 0.75rem;
+    cursor: pointer; transition: all 0.15s;
+  }
+  .action-btn:hover {
+    border-color: var(--accent); color: var(--accent); background: var(--accent-dim);
+  }
+  .action-btn.primary {
+    border-color: var(--accent); color: var(--accent); background: var(--accent-dim);
+  }
+  .action-btn.primary:hover { background: rgba(108,140,255,0.2); }
+
+  /* ===== Section Titles ===== */
+  .section-title {
+    font-family: var(--font-display); font-size: 0.7rem;
+    text-transform: uppercase; letter-spacing: 0.12em;
+    color: var(--text-muted); margin-bottom: 12px;
+  }
+
+  /* ===== Tab switcher ===== */
+  .tabs { display: flex; gap: 0; border-bottom: 1px solid var(--border); margin-bottom: 12px; }
+  .tab {
+    padding: 6px 14px; font-family: var(--font-display); font-size: 0.7rem;
+    color: var(--text-muted); cursor: pointer; border-bottom: 2px solid transparent;
+    transition: all 0.15s;
+  }
+  .tab:hover { color: var(--text-secondary); }
+  .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 900px) {
+    .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    .grid-2 { grid-template-columns: 1fr; }
+    .grid-3 { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .grid-4 { grid-template-columns: 1fr; }
+    .header { flex-direction: column; align-items: flex-start; gap: 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ===== Header ===== -->
+  <header class="header">
+    <div class="header-left">
+      <div class="header-eyebrow">⚡ Agentic Vault</div>
+      <div class="header-title">Johnny's Agent Dashboard</div>
+    </div>
+    <div class="header-right">
+      <span class="live-badge">
+        <span class="live-dot"></span> LIVE
+      </span>
+      <span class="sync-time">Last sync <span id="sync-time">09:47</span></span>
+      <button class="btn-icon" title="Refresh" onclick="updateSyncTime()">↻</button>
+    </div>
+  </header>
+
+  <!-- ===== Row 1: Vault Stats (4 cards) ===== -->
+  <div class="grid-4">
+    <div class="card">
+      <div class="card-header"><span class="card-label">Notes</span></div>
+      <div class="card-value" id="stat-notes">1,247</div>
+      <div class="card-sub">+12 this week</div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-label">Tags</span></div>
+      <div class="card-value">86</div>
+      <div class="card-sub">across 23 domains</div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-label">Links</span></div>
+      <div class="card-value">3.2k</div>
+      <div class="card-sub">86% resolved</div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-label">Attachments</span></div>
+      <div class="card-value">342</div>
+      <div class="card-sub">images · PDFs · audio</div>
+    </div>
+  </div>
+
+  <!-- ===== Row 2: Daily Tasks + Vault Activity ===== -->
+  <div class="grid-2">
+    <!-- Daily Tasks -->
+    <div class="card">
+      <div class="card-header"><span class="card-label">📋 Today's Tasks</span><span class="card-sub">4 / 8 done</span></div>
+      <div class="task-list">
+        <div class="task-item"><span class="task-check done"></span><span class="task-text done">Review Inbox notes</span><span class="task-tag">inbox</span></div>
+        <div class="task-item"><span class="task-check done"></span><span class="task-text done">Process daily journal</span><span class="task-tag">journal</span></div>
+        <div class="task-item"><span class="task-check"></span><span class="task-text">Update project roadmap</span><span class="task-tag">project</span></div>
+        <div class="task-item"><span class="task-check"></span><span class="task-text">Research MCP agent patterns</span><span class="task-tag">research</span></div>
+        <div class="task-item"><span class="task-check"></span><span class="task-text">Archive completed sprints</span><span class="task-tag">meta</span></div>
+        <div class="task-item"><span class="task-check"></span><span class="task-text sync-time">📥 5 items in Inbox</span><span class="task-tag" style="background:rgba(240,201,75,0.12);color:var(--yellow);">pending</span></div>
+      </div>
+    </div>
+
+    <!-- Vault Activity Heatmap -->
+    <div class="card">
+      <div class="card-header"><span class="card-label">📊 Vault Activity</span><span class="card-sub">last 12 weeks</span></div>
+      <div class="heatmap-labels"><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span></div>
+      <div class="heatmap" id="heatmap"></div>
+    </div>
+  </div>
+
+  <!-- ===== Row 3: Agent Status (2/3) + External Feeds (1/3) ===== -->
+  <div class="grid-3">
+    <!-- Agent Status -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-label">🤖 Agent Status</span>
+        <span class="card-sub">running · 1 active</span>
+      </div>
+
+      <div class="tabs">
+        <span class="tab active">Logs</span>
+        <span class="tab">Queue</span>
+        <span class="tab">Usage</span>
+      </div>
+
+      <div class="agent-log">
+        <div class="log-line">
+          <span class="log-time">09:47:12</span>
+          <span class="log-level ok">[OK]</span>
+          <span class="log-msg">deep-research · report written → Reports/mcp-trends.md</span>
+        </div>
+        <div class="log-line">
+          <span class="log-time">09:45:03</span>
+          <span class="log-level info">[..]</span>
+          <span class="log-msg">inbox-process · scanning 5 pending items</span>
+        </div>
+        <div class="log-line">
+          <span class="log-time">09:42:00</span>
+          <span class="log-level ok">[OK]</span>
+          <span class="log-msg">github-sync · fetched 12 new notifications</span>
+        </div>
+        <div class="log-line">
+          <span class="log-time">09:38:15</span>
+          <span class="log-level info">[..]</span>
+          <span class="log-msg">rss-fetch · polling 3 feeds…</span>
+        </div>
+        <div class="log-line">
+          <span class="log-time">09:30:22</span>
+          <span class="log-level warn">[!]</span>
+          <span class="log-msg">vault-health · 3 notes missing frontmatter</span>
+        </div>
+        <div class="log-line">
+          <span class="log-time">09:15:00</span>
+          <span class="log-level ok">[OK]</span>
+          <span class="log-msg">auto-tag · tagged 24 new notes</span>
+        </div>
+      </div>
+
+      <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border);">
+        <div style="display:flex;gap:16px;font-family:var(--font-display);font-size:0.7rem;">
+          <span style="color:var(--text-muted);">Today's Tokens: <span style="color:var(--text-primary);">28.4k</span></span>
+          <span style="color:var(--text-muted);">Tasks: <span style="color:var(--text-primary);">6 done / 2 queued</span></span>
+          <span style="color:var(--text-muted);">Avg duration: <span style="color:var(--text-primary);">14.2s</span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- External Feeds -->
+    <div class="card">
+      <div class="card-header"><span class="card-label">📡 External Feeds</span></div>
+
+      <div class="tabs">
+        <span class="tab active">GitHub</span>
+        <span class="tab">RSS</span>
+        <span class="tab">HN</span>
+      </div>
+
+      <div class="feed-item">
+        <div>
+          <div class="feed-title">anthropics/skills — feat: add frontend-design skill</div>
+          <div class="feed-source">github.com/anthropics</div>
+        </div>
+        <div class="feed-meta">2h ago</div>
+      </div>
+      <div class="feed-item">
+        <div>
+          <div class="feed-title">obsidianmd/obsidian-sample-plugin — updated to esbuild 0.25</div>
+          <div class="feed-source">github.com/obsidianmd</div>
+        </div>
+        <div class="feed-meta">5h ago</div>
+      </div>
+      <div class="feed-item">
+        <div>
+          <div class="feed-title">MCP 最新趨勢：更多服務商開始支援 Agent-to-Agent 協議</div>
+          <div class="feed-source">rss / ai-front</div>
+        </div>
+        <div class="feed-meta">8h ago</div>
+      </div>
+      <div class="feed-item">
+        <div>
+          <div class="feed-title">Show HN: I built an open-source AI agent orchestrator</div>
+          <div class="feed-source">news.ycombinator.com</div>
+        </div>
+        <div class="feed-meta">12h ago</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Quick Actions ===== -->
+  <div class="card">
+    <div class="card-header"><span class="card-label">⚡ Quick Actions</span></div>
+    <div class="actions">
+      <button class="action-btn primary">🔬 Deep Research</button>
+      <button class="action-btn">📥 Process Inbox</button>
+      <button class="action-btn">🔍 Vault Health</button>
+      <button class="action-btn">🏷️ Auto-Tag Notes</button>
+      <button class="action-btn">📊 Weekly Report</button>
+      <button class="action-btn">🔄 Sync GitHub</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // Generate heatmap
+  (function() {
+    const heatmap = document.getElementById('heatmap');
+    const weeks = 12;
+    const days = 7;
+    for (let w = 0; w < weeks; w++) {
+      const col = document.createElement('div');
+      col.className = 'heatmap-col';
+      for (let d = 0; d < days; d++) {
+        const cell = document.createElement('div');
+        const r = Math.random();
+        if (r > 0.7) cell.className = 'heatmap-cell l4';
+        else if (r > 0.5) cell.className = 'heatmap-cell l3';
+        else if (r > 0.35) cell.className = 'heatmap-cell l2';
+        else if (r > 0.2) cell.className = 'heatmap-cell l1';
+        else cell.className = 'heatmap-cell';
+        if (w === 11 && d === 2) cell.classList.add('today');
+        col.appendChild(cell);
+      }
+      heatmap.appendChild(col);
+    }
+  })();
+
+  function updateSyncTime() {
+    const now = new Date();
+    const h = String(now.getHours()).padStart(2, '0');
+    const m = String(now.getMinutes()).padStart(2, '0');
+    document.getElementById('sync-time').textContent = h + ':' + m;
+  }
+</script>
+</body>
+</html>
